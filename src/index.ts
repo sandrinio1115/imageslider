@@ -1,5 +1,5 @@
 const overlay = document.querySelector(".overlay") as HTMLDivElement;
-const images = document.querySelectorAll(".slide-pic");
+const images = document.querySelectorAll<HTMLImageElement>(".slide-pic");
 const fullImg = document.getElementById("full-img") as HTMLImageElement;
 
 overlay.addEventListener("click", ()=> {
@@ -7,9 +7,8 @@ overlay.addEventListener("click", ()=> {
 })
 
 images.forEach(image =>{
-    image.addEventListener("click", (e)=>{
-    const target = e.currentTarget as HTMLImageElement;
-    fullImg.src = target.src;
+    image.addEventListener("click", ()=>{
+    fullImg.src = image.src;
     overlay.style.display = "flex";
 });
 });
